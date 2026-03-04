@@ -23,37 +23,6 @@ This project builds a model that takes customer data (contract type, tenure, mon
 
 ---
 
-## Project Structure
-
-```
-customer-churn-prediction/
-│
-├── churn_prediction.ipynb      # main notebook (run this)
-├── churn_model.pkl             # saved XGBoost model
-├── scaler.pkl                  # saved StandardScaler
-├── requirements.txt            # dependencies
-└── README.md
-```
-
----
-
-## How to Run
-
-**Option 1 — Google Colab (recommended)**
-
-1. Open `churn_prediction.ipynb` in [Google Colab](https://colab.research.google.com/)
-2. Run all cells from top to bottom
-3. Dataset loads automatically via a direct URL — no Kaggle account needed
-
-**Option 2 — Local**
-
-```bash
-pip install -r requirements.txt
-jupyter notebook churn_prediction.ipynb
-```
-
----
-
 ## Project Walkthrough
 
 ### 1. Exploratory Data Analysis
@@ -103,12 +72,6 @@ An interactive Plotly dashboard was built showing churn risk distribution, risk 
 - All three models achieved a **ROC-AUC of 0.83–0.84**, meaning they're all reasonably good at ranking high-risk customers above low-risk ones.
 - The main trade-off across all models is precision vs recall on the churn class — flagging more churners means also flagging some customers who were going to stay.
 
-### Top Churn Drivers (from XGBoost Feature Importance)
-1. Contract type (month-to-month customers churn most)
-2. Tenure (newer customers are higher risk)
-3. Monthly charges (higher bills = higher churn probability)
-4. Internet service type
-5. Paperless billing
 
 ---
 
@@ -126,12 +89,6 @@ plotly
 joblib
 ```
 
-Install with:
-```bash
-pip install -r requirements.txt
-```
-
----
 
 ## References
 
